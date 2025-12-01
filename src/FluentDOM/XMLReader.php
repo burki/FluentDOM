@@ -46,7 +46,7 @@ namespace FluentDOM {
      * a namespace prefix it will be resolved using the registered namespaces.
      */
     public function next(
-      string $name = NULL, string $namespaceURI = NULL, callable $filter = NULL
+      ?string $name = NULL, ?string $namespaceURI = NULL, ?callable $filter = NULL
     ): bool {
       if (NULL !== $name) {
         [$localName, $namespaceURI, $ignoreNamespace] = $this->prepareCondition($name, $namespaceURI);
@@ -80,7 +80,7 @@ namespace FluentDOM {
      * @param callable|NULL $filter
      * @return bool
      */
-    public function read(string $name = NULL, string $namespaceURI = NULL, callable $filter = NULL): bool {
+    public function read(?string $name = NULL, ?string $namespaceURI = NULL, ?callable $filter = NULL): bool {
       if (NULL !== $name) {
         [$localName, $namespaceURI, $ignoreNamespace] = $this->prepareCondition($name, $namespaceURI);
         while (parent::read()) {
@@ -141,7 +141,7 @@ namespace FluentDOM {
      * @param string|NULL $namespaceURI
      * @return array
      */
-    private function prepareCondition(string $name, string $namespaceURI = NULL): array {
+    private function prepareCondition(string $name, ?string $namespaceURI = NULL): array {
       if (NULL !== $namespaceURI) {
         $localName = $name;
         $ignoreNamespace = FALSE;
@@ -160,7 +160,7 @@ namespace FluentDOM {
      * @return bool
      * @throws InvalidArgumentType
      */
-    public function attachStream($stream, string $encoding = NULL, int $options = 0): bool {
+    public function attachStream($stream, ?string $encoding = NULL, int $options = 0): bool {
       if (!\is_resource($stream)) {
         throw new InvalidArgument('stream', 'resource');
       }

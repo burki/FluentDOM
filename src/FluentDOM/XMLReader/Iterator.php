@@ -40,7 +40,7 @@ namespace FluentDOM\XMLReader {
      * Iterator constructor.
      */
     public function __construct(
-      XMLReader $reader, string $name = NULL, callable $filter = NULL
+      XMLReader $reader, ?string $name = NULL, ?callable $filter = NULL
     ) {
       $this->_reader = $reader;
       $this->_name = $name;
@@ -77,7 +77,7 @@ namespace FluentDOM\XMLReader {
      * @return bool
      */
     protected function move(
-      XMLReader $reader, string $name = NULL, callable $filter = NULL
+      XMLReader $reader, ?string $name = NULL, ?callable $filter = NULL
     ): bool {
       while ($reader->read($name, NULL, $filter)) {
         if ($reader->nodeType !== \XMLReader::END_ELEMENT) {

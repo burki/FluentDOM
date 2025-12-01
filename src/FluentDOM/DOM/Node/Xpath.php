@@ -28,7 +28,7 @@ namespace FluentDOM\DOM\Node {
      * element.
      */
     public function evaluate(
-      string $expression, Node $context = NULL
+      string $expression, ?Node $context = NULL
     ): string|float|bool|\DOMNodeList {
       $document = $this instanceof Document
         ? $this

@@ -54,7 +54,7 @@ namespace FluentDOM {
       return $this->startElementNS((string)$prefix, $localName, $namespaceURI);
     }
 
-    public function writeElement(string $name, string $content = NULL): bool {
+    public function writeElement(string $name, ?string $content = NULL): bool {
       list($prefix, $localName) = QualifiedName::split($name);
       $namespaceURI = $this->_namespaces->resolveNamespace((string)$prefix);
       return $this->writeElementNS((string)$prefix, $localName, $namespaceURI, $content);
@@ -72,7 +72,7 @@ namespace FluentDOM {
     }
 
     public function writeElementNS(
-      ?string $prefix, string $name, ?string $namespace, string $content = NULL
+      ?string $prefix, string $name, ?string $namespace, ?string $content = NULL
     ): bool {
       if ($this->_xmlnsStack->isDefined($prefix, $namespace)) {
         return parent::writeElement(empty($prefix) ? $name : $prefix.':'.$name, $content);

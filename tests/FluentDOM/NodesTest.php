@@ -20,7 +20,7 @@ namespace FluentDOM {
   require_once __DIR__.'/TestCase.php';
 
   class Nodes_TestProxy extends Nodes {
-    public function matches(string $selector, \DOMNode $context = NULL): bool {
+    public function matches(string $selector, ?\DOMNode $context = NULL): bool {
       return parent::matches($selector, $context);
     }
   }
@@ -1170,7 +1170,7 @@ namespace FluentDOM {
      * @param \DOMNode|NULL $selection
      * @return LoaderResult|MockObject
      */
-    public function createLoaderResultMock(Document $document, \DOMNode $selection = NULL): LoaderResult|MockObject {
+    public function createLoaderResultMock(Document $document, ?\DOMNode $selection = NULL): LoaderResult|MockObject {
       $result = $this
         ->getMockBuilder(Loader\LoaderResult::class)
         ->disableOriginalConstructor()

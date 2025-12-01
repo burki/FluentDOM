@@ -118,7 +118,7 @@ namespace FluentDOM\Loader\Json {
      *
      * function callback(string $key, bool $isArrayElement) {}
      */
-    public function onMapKey(callable $callback = NULL): ?callable {
+    public function onMapKey(?callable $callback = NULL): ?callable {
       if (NULL !== $callback) {
         $this->_onMapKey = Constraints::filterCallable($callback);
       }

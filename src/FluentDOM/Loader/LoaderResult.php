@@ -20,7 +20,7 @@ namespace FluentDOM\Loader {
     private NULL|\DOMNode|iterable $_selection;
 
     public function __construct(
-      Document $document, string $contentType, \DOMNode|iterable $selection = NULL
+      Document $document, string $contentType, null|\DOMNode|iterable $selection = NULL
     ) {
       $this->_document = $document;
       $this->_contentType = $contentType;

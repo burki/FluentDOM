@@ -265,7 +265,7 @@ namespace FluentDOM {
      * @example ../examples/Query/add.php Usage Examples: FluentDOM::add()
      */
     public function add(
-      string|iterable $selector, iterable|\DOMNode $context = NULL
+      string|iterable $selector, iterable|\DOMNode|null $context = NULL
     ): static {
       $result = $this->spawn($this);
       if (NULL !== $context) {
@@ -302,7 +302,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/children.php Usage Examples: FluentDOM\Query::children()
      */
-    public function children(string $selector = NULL): static {
+    public function children(?string $selector = NULL): static {
       return $this->fetch('*', $selector, NULL, Nodes\Fetcher::UNIQUE);
     }
 
@@ -315,7 +315,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/closest.php Usage Example: FluentDOM\Query::closest()
      */
-    public function closest(string|callable $selector, iterable $context = NULL): static {
+    public function closest(string|callable $selector, ?iterable $context = NULL): static {
       $context = $context ? $this->spawn($context) : $this;
       return $context->fetch(
         'ancestor-or-self::*',
@@ -397,7 +397,7 @@ namespace FluentDOM {
      *
      * @param int|NULL $position optional offset of a single element to get.
      */
-    public function get(int $position = NULL): array|\DOMNode|NULL {
+    public function get(?int $position = NULL): array|\DOMNode|NULL {
       if (NULL === $position) {
         return $this->_nodes;
       }
@@ -514,7 +514,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/next.php Usage Example: FluentDOM\Query::next()
      */
-    public function next(string $selector = NULL): static {
+    public function next(?string $selector = NULL): static {
       return $this->fetch(
         'following-sibling::node()[
           self::* or (self::text() and normalize-space(.) != "")
@@ -533,7 +533,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/nextAll.php Usage Example: FluentDOM\Query::nextAll()
      */
-    public function nextAll(string $selector = NULL): static {
+    public function nextAll(?string $selector = NULL): static {
       return $this->fetch(
         'following-sibling::*|following-sibling::text()[normalize-space(.) != ""]',
         $selector
@@ -548,7 +548,7 @@ namespace FluentDOM {
      * @throws \LogicException
      * @throws \InvalidArgumentException
      */
-    public function nextUntil(string $selector = NULL, string $filter = NULL): static {
+    public function nextUntil(?string $selector = NULL, ?string $filter = NULL): static {
       return $this->fetch(
         'following-sibling::*|following-sibling::text()[normalize-space(.) != ""]',
         $filter,
@@ -579,7 +579,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/parents.php Usage Example: FluentDOM\Query::parents()
      */
-    public function parents(string $selector = NULL): static {
+    public function parents(?string $selector = NULL): static {
       return $this->fetch('ancestor::*', $selector, NULL, Fetcher::REVERSE);
     }
 
@@ -591,7 +591,7 @@ namespace FluentDOM {
      * @throws \LogicException
      * @throws \InvalidArgumentException
      */
-    public function parentsUntil(string $stopAt = NULL, string $filter = NULL): static {
+    public function parentsUntil(?string $stopAt = NULL, ?string $filter = NULL): static {
       return $this->fetch('ancestor::*', $filter, $stopAt, Nodes\Fetcher::REVERSE);
     }
 
@@ -604,7 +604,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/prev.php Usage Example: FluentDOM\Query::prev()
      */
-    public function prev(string $selector = NULL): static {
+    public function prev(?string $selector = NULL): static {
       return $this->fetch(
         'preceding-sibling::node()[
           self::* or (self::text() and normalize-space(.) != "")
@@ -623,7 +623,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/prevAll.php Usage Example: FluentDOM\Query::prevAll()
      */
-    public function prevAll(string $selector = NULL): static {
+    public function prevAll(?string $selector = NULL): static {
       return $this->fetch(
         'preceding-sibling::*|preceding-sibling::text()[normalize-space(.) != ""]',
         $selector,
@@ -640,7 +640,7 @@ namespace FluentDOM {
      * @throws \LogicException
      * @throws \InvalidArgumentException
      */
-    public function prevUntil(string $selector = NULL, string $filter = NULL): static {
+    public function prevUntil(?string $selector = NULL, ?string $filter = NULL): static {
       return $this->fetch(
         'preceding-sibling::*|preceding-sibling::text()[normalize-space(.) != ""]',
         $filter,
@@ -669,7 +669,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/siblings.php Usage Example: FluentDOM\Query::siblings()
      */
-    public function siblings(string $selector = NULL): static {
+    public function siblings(?string $selector = NULL): static {
       return $this->fetch(
         'preceding-sibling::*|
          preceding-sibling::text()[normalize-space(.) != ""]|
@@ -688,7 +688,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/slice.php Usage Example: FluentDOM\Query::slice()
      */
-    public function slice(int $start, int $end = NULL): static {
+    public function slice(int $start, ?int $end = NULL): static {
       $result = $this->spawn();
       if ($end === NULL) {
         $result->push(\array_slice($this->_nodes, $start));
@@ -922,7 +922,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/remove.php Usage Example: FluentDOM\Query::remove()
      */
-    public function remove(string $selector = NULL): static {
+    public function remove(?string $selector = NULL): static {
       $result = $this->spawn();
       foreach ($this->_nodes as $node) {
         if (
@@ -942,7 +942,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/text.php Usage Example: FluentDOM\Query::text()
      */
-    public function text(string|callable $text = NULL): string|static {
+    public function text(string|callable|null $text = NULL): string|static {
       if (NULL !== $text) {
         $callback = Constraints::filterCallable($text);
         foreach ($this->_nodes as $index => $node) {
@@ -961,7 +961,7 @@ namespace FluentDOM {
      * Replace the parent nodes of the current selection with
      * their child nodes and remove the parent nodes.
      */
-    public function unwrap(string $selector = NULL): static {
+    public function unwrap(?string $selector = NULL): static {
       $parents = $this->parent();
       if (NULL !== $selector) {
         $parents = $parents->filter($selector);
@@ -1086,7 +1086,7 @@ namespace FluentDOM {
      * @throws \LogicException
      * @example ../examples/Query/xml.php Usage Example: FluentDOM::xml()
      */
-    public function xml(string|callable $xml = NULL): string|static {
+    public function xml(string|callable|null $xml = NULL): string|static {
       return $this->content(
         $xml,
         function ($node) {
@@ -1110,7 +1110,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @throws InvalidFragmentLoader
      */
-    public function outerXml(string|callable $xml = NULL): string|static {
+    public function outerXml(string|callable|null $xml = NULL): string|static {
       return $this->outerContent(
         $xml,
         function ($node) {
@@ -1131,7 +1131,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @throws InvalidFragmentLoader
      */
-    public function outerHtml(string|callable $html = NULL): string|static {
+    public function outerHtml(string|callable|null $html = NULL): string|static {
       return $this->outerContent(
         $html,
         function ($node) {
@@ -1152,7 +1152,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @throws InvalidFragmentLoader
      */
-    public function html(string|callable $html = NULL): string|static {
+    public function html(string|callable|null $html = NULL): string|static {
       return $this->content(
         $html,
         function (\DOMNode $parent) {
@@ -1224,7 +1224,7 @@ namespace FluentDOM {
     /**
      * @throws \InvalidArgumentException
      */
-    private function getNamesList(string|array $names = NULL): ?array {
+    private function getNamesList(string|array|null $names = NULL): ?array {
       if (\is_array($names)) {
         return $names;
       }
@@ -1242,7 +1242,7 @@ namespace FluentDOM {
      */
     private function getSetterValues(
       string|iterable $name,
-      string|float|int|callable $value = NULL
+      string|float|int|callable|null $value = NULL
     ): iterable {
       return is_string($name) ?  [$name => $value] : $name;
     }
@@ -1368,7 +1368,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/toggleClass.php Usage Example: FluentDOM\Query::toggleClass()
      */
-    public function toggleClass(string|callable $class, bool $switch = NULL): static {
+    public function toggleClass(string|callable $class, ?bool $switch = NULL): static {
       $callback = Constraints::filterCallable($class);
       $this->each(
         function (\DOMElement $node, $index) use ($class, $switch, $callback) {
@@ -1405,7 +1405,7 @@ namespace FluentDOM {
      * toggles the specified classes if the switch is NULL.
      */
     private function changeClassString(
-      string $current, string $toggle, bool $switch = NULL
+      string $current, string $toggle, ?bool $switch = NULL
     ): ?string {
       $currentClasses = \array_flip(
         \preg_split('(\s+)', \trim($current), 0, PREG_SPLIT_NO_EMPTY) ?: []
@@ -1441,7 +1441,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      */
     public function css(
-      string|array|Query\Css\Properties $property = NULL,
+      string|array|Query\Css\Properties|null $property = NULL,
       callable|float|int|string|NULL ...$arguments
     ): NULL|string|static {
       if (\is_string($property) && \count($arguments) === 0) {
@@ -1508,7 +1508,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      * @example ../examples/Query/removeData.php Usage Example: FluentDOM\Query::removeData()
      */
-    public function removeData(string|array $name = NULL): static {
+    public function removeData(string|array|null $name = NULL): static {
       $names = $this->getNamesList($name);
       $this->each(
         function ($node) use ($names) {
@@ -1532,7 +1532,7 @@ namespace FluentDOM {
      * Validate if the element has an data attributes attached. If it is called without an
      * actual $element parameter, it will check the first matched node.
      */
-    public function hasData(\DOMElement $element = NULL): bool {
+    public function hasData(?\DOMElement $element = NULL): bool {
       if ($element || ($element = $this->getFirstElement())) {
         $data = new Query\Data($element);
         return \count($data) > 0;

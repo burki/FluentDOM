@@ -64,7 +64,7 @@ namespace FluentDOM\DOM {
      *
      * @throws \InvalidArgumentException
      */
-    public function namespaces(iterable|\DOMElement $namespaces = NULL): Namespaces {
+    public function namespaces(iterable|\DOMElement|null $namespaces = NULL): Namespaces {
       if (NULL !== $namespaces || (!$this->_namespaces instanceof Namespaces)) {
         $this->_namespaces = new Namespaces();
       }
@@ -110,7 +110,7 @@ namespace FluentDOM\DOM {
      * @return bool
      * @throws \InvalidArgumentException
      */
-    public function appendXml(string $data, iterable|\DOMElement $namespaces = NULL): bool {
+    public function appendXml(string $data, null|iterable|\DOMElement $namespaces = NULL): bool {
       $namespaces = $this->namespaces($namespaces);
       if (\count($namespaces) === 0) {
         return parent::appendXML($data);
@@ -138,7 +138,7 @@ namespace FluentDOM\DOM {
      * @throws \LogicException|\DOMException
      */
     public function appendElement(
-      string $name, string|array $content = '', array $attributes = NULL
+      string $name, string|array $content = '', ?array $attributes = NULL
     ): Element {
       $this->appendChild(
         $node = $this->ownerDocument->createElement($name, $content, $attributes)

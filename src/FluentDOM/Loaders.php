@@ -29,7 +29,7 @@ namespace FluentDOM {
     /**
      * Store the a list of loaders if provided.
      */
-    public function __construct(iterable $list = NULL) {
+    public function __construct(?iterable $list = NULL) {
       if (is_iterable($list)) {
         /** @var array|\Traversable $list */
         foreach ($list as $loader) {

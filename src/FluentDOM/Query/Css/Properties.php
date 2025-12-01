@@ -148,7 +148,7 @@ namespace FluentDOM\Query\Css {
      * Compile value argument into a string (it can be an callback)
      */
     public function compileValue(
-      mixed $value, \DOMElement $node, int $index, string $currentValue = NULL
+      mixed $value, \DOMElement $node, int $index, ?string $currentValue = NULL
     ): string {
       if (!\is_string($value) && \is_callable($value, TRUE)) {
         return (string)$value($node, $index, $currentValue);

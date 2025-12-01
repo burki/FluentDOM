@@ -77,7 +77,7 @@ namespace FluentDOM {
      * @throws \OutOfBoundsException
      * @throws \LogicException
      */
-    public function __construct(mixed $source = NULL, string $contentType = NULL) {
+    public function __construct(mixed $source = NULL, ?string $contentType = NULL) {
       if (NULL !== $source) {
         $this->load($source, $contentType);
       } elseif (NULL !== $contentType) {
@@ -96,7 +96,7 @@ namespace FluentDOM {
      */
     public function load(
       mixed $source,
-      string $contentType = NULL,
+      ?string $contentType = NULL,
       iterable $options = []
     ): self {
       $contentType = $contentType ?: 'text/xml';
@@ -155,7 +155,7 @@ namespace FluentDOM {
      * Set the loaders list.
      * @throws \InvalidArgumentException
      */
-    public function loaders(Loadable|iterable $loaders = NULL): Loadable {
+    public function loaders(Loadable|iterable|null $loaders = NULL): Loadable {
       if (NULL !== $loaders) {
         if ($loaders instanceof Loadable) {
           $this->_loaders = $loaders;
@@ -199,8 +199,8 @@ namespace FluentDOM {
      * @throws \LogicException
      */
     public function xpath(
-      string $expression = NULL,
-      \DOMNode $contextNode = NULL
+      ?string $expression = NULL,
+      ?\DOMNode $contextNode = NULL
     ): Xpath|\DOMNodeList|float|string {
       if (NULL !== $expression) {
         return $this->getXpath()->evaluate($expression, $contextNode);
@@ -264,7 +264,7 @@ namespace FluentDOM {
      *
      * @throws \LogicException
      */
-    public function formatOutput(string $contentType = NULL): self {
+    public function formatOutput(?string $contentType = NULL): self {
       if (NULL !== $contentType) {
         $this->setContentType($contentType);
       }
@@ -358,7 +358,7 @@ namespace FluentDOM {
      * @throws \InvalidArgumentException
      */
     public function getSelectorCallback(
-      callable|string|iterable|\DOMNode $selector = NULL
+      callable|string|iterable|\DOMNode|null $selector = NULL
     ): ?\Closure {
       if (NULL === $selector) {
         return NULL;
@@ -395,7 +395,7 @@ namespace FluentDOM {
     /**
      * Test that selector matches context and return TRUE/FALSE
      */
-    protected function matches(string $selector, \DOMNode $context = NULL): bool {
+    protected function matches(string $selector, ?\DOMNode $context = NULL): bool {
       $check = $this->xpath->evaluate(
         $this->prepareSelector($selector, self::CONTEXT_SELF), $context
       );
@@ -576,7 +576,7 @@ namespace FluentDOM {
      * @throws \OutOfBoundsException
      * @throws \InvalidArgumentException
      */
-    public function spawn(iterable|\DOMElement|\DOMCharacterData $elements = NULL): static {
+    public function spawn(iterable|\DOMElement|\DOMCharacterData|null $elements = NULL): static {
       $result = clone $this;
       $result->_parent = $this;
       $result->_document = $this->getDocument();
@@ -606,7 +606,7 @@ namespace FluentDOM {
      * @throws \OutOfBoundsException
      */
     public function push(
-      iterable|\DOMElement|\DOMCharacterData $elements = NULL, bool $ignoreTextNodes = FALSE
+      iterable|\DOMElement|\DOMCharacterData|null $elements = NULL, bool $ignoreTextNodes = FALSE
     ): static {
       if (Constraints::filterNode($elements, $ignoreTextNodes)) {
         if ($elements->ownerDocument !== $this->_document) {
@@ -641,7 +641,7 @@ namespace FluentDOM {
      */
     public function each(
       callable $function,
-      callable|bool $elementsFilter = NULL
+      callable|bool|null $elementsFilter = NULL
     ): self {
       if (TRUE === $elementsFilter) {
         $filter = static function ($node) {
@@ -747,7 +747,7 @@ namespace FluentDOM {
      * @throws \LogicException
      * @throws \InvalidArgumentException
      */
-    public function index(string|\DOMNode|iterable $selector = NULL): int {
+    public function index(string|\DOMNode|iterable|null $selector = NULL): int {
       if (\count($this->_nodes) > 0) {
         if (NULL === $selector) {
           return (int)$this->xpath(
@@ -810,7 +810,7 @@ namespace FluentDOM {
     }
 
     public function serializerFactories(
-      Serializer\Factory\Group $factories = NULL
+      ?Serializer\Factory\Group $factories = NULL
     ): Serializer\Factory\Group {
       if (NULL !== $factories) {
         $this->_serializerFactories = $factories;

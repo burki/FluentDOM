@@ -20,7 +20,7 @@ namespace FluentDOM\XMLWriter {
     private int $_indent;
     private Namespaces $_namespaces;
 
-    public function __construct(iterable $inherit = NULL) {
+    public function __construct(?iterable $inherit = NULL) {
       $this->_indent = 0;
       $this->_namespaces = new Namespaces($inherit);
     }

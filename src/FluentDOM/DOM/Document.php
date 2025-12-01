@@ -107,7 +107,7 @@ namespace FluentDOM\DOM {
      *
      * @throws \LogicException
      */
-    public function namespaces(iterable $namespaces = NULL): Namespaces {
+    public function namespaces(?iterable $namespaces = NULL): Namespaces {
       if (NULL !== $namespaces) {
         $this->_namespaces->assign([]);
         foreach($namespaces as $prefix => $namespaceURI) {
@@ -130,8 +130,8 @@ namespace FluentDOM\DOM {
      */
     public function createElement(
       string $name,
-      string|array $value = NULL,
-      array $attributes = NULL
+      string|array|null $value = NULL,
+      ?array $attributes = NULL
     ): Element {
       [$prefix, $localName] = QualifiedName::split($name);
       $namespaceURI = '';
@@ -164,7 +164,7 @@ namespace FluentDOM\DOM {
     public function createElementNS(
       string|null $namespace,
       string $qualifiedName,
-      string $value = NULL
+      ?string $value = NULL
     ): Element {
       /** @var Element $node */
       $node = parent::createElementNS($namespace, $qualifiedName);
@@ -180,7 +180,7 @@ namespace FluentDOM\DOM {
      *
      * @throws \LogicException|\DOMException
      */
-    public function createAttribute(string $name, string $value = NULL): Attribute {
+    public function createAttribute(string $name, ?string $value = NULL): Attribute {
       [$prefix] = QualifiedName::split($name);
       if (empty($prefix)) {
         $node = parent::createAttribute($name);
@@ -201,7 +201,7 @@ namespace FluentDOM\DOM {
     public function appendElement(
       string $name,
       string|array $value = '',
-      array $attributes = NULL
+      ?array $attributes = NULL
     ): Element {
       $this->appendChild(
         $node = $this->createElement($name, $value, $attributes)
@@ -211,8 +211,8 @@ namespace FluentDOM\DOM {
 
     private function appendAttributes(
       \DOMElement $node,
-      string|array $content = NULL,
-      array $attributes = NULL
+      string|array|null $content = NULL,
+      ?array $attributes = NULL
     ): void {
       if (\is_array($content)) {
         /** @noinspection CallableParameterUseCaseInTypeContextInspection */
@@ -225,7 +225,7 @@ namespace FluentDOM\DOM {
       }
     }
 
-    private function appendContent(\DOMElement $node, string|array $content = NULL): void {
+    private function appendContent(\DOMElement $node, string|array|null $content = NULL): void {
       if (!((empty($content) && !\is_numeric($content)) || \is_array($content) )) {
         $node->appendChild($this->createTextNode((string)$content));
       }
@@ -237,7 +237,7 @@ namespace FluentDOM\DOM {
      * Overloading saveXML() with a removed type hint triggers an E_STRICT error,
      * so the function needs a new name. :-(
      */
-    public function saveXML(\DOMNode|\DOMNodeList $context = NULL, int $options = NULL): string {
+    public function saveXML(\DOMNode|\DOMNodeList|null $context = NULL, ?int $options = NULL): string {
       if ($context instanceof \DOMNodeList) {
         $result = '';
         foreach ($context as $node) {
@@ -251,7 +251,7 @@ namespace FluentDOM\DOM {
     /**
      * @deprecated
      */
-    public function toXml(\DOMNode|\DOMNodeList $context = NULL, int $options = NULL): string {
+    public function toXml(\DOMNode|\DOMNodeList|null $context = NULL, ?int $options = NULL): string {
       return $this->saveXML($context, $options);
     }
       /**
@@ -269,14 +269,14 @@ namespace FluentDOM\DOM {
      *
      * @deprecated
      */
-    public function toHtml(\DOMNode|\DOMNodeList $context = NULL): string {
+    public function toHtml(\DOMNode|\DOMNodeList|null $context = NULL): string {
       return $this->saveHTML($context);
     }
 
     /**
      * Allow to save HTML fragments, providing a node list
      */
-    public function saveHTML(\DOMNode|\DOMNodeList $context = NULL): string {
+    public function saveHTML(\DOMNode|\DOMNodeList|null $context = NULL): string {
       if ($context instanceof \DOMDocumentFragment) {
         $context = $context->childNodes;
       }
@@ -323,7 +323,7 @@ namespace FluentDOM\DOM {
      * @throws \DOMException
      */
     public function createDocumentType(
-      string $qualifiedName = NULL, string $publicId = NULL, string $systemId = NULL
+      ?string $qualifiedName = NULL, ?string $publicId = NULL, ?string $systemId = NULL
     ): \DOMDocumentType {
       return (new Implementation())->createDocumentType($qualifiedName, (string)$publicId, (string)$systemId);
     }

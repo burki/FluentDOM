@@ -101,7 +101,7 @@ namespace FluentDOM\Loader\XDM {
      * @throws UnattachedNode|\DOMException
      */
     protected function transferTo(
-      \DOMNode $target, mixed $json, string $key = NULL, int $recursions = 100
+      \DOMNode $target, mixed $json, ?string $key = NULL, int $recursions = 100
     ): void {
       if ($recursions < 1) {
         return;

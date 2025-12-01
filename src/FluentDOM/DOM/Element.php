@@ -218,7 +218,7 @@ namespace FluentDOM\DOM {
      * @throws \LogicException|\DOMException
      */
     public function appendElement(
-      string $qualifiedName, string|array $content = '', array $attributes = NULL
+      string $qualifiedName, string|array $content = '', ?array $attributes = NULL
     ): Element {
       $this->appendChild(
         $node = $this->getDocument()->createElement($qualifiedName, $content, $attributes)
@@ -452,7 +452,7 @@ namespace FluentDOM\DOM {
      *
      * @throws \LogicException
      */
-    public function applyNamespaces(string|array $prefixes = NULL): void {
+    public function applyNamespaces(string|array|null $prefixes = NULL): void {
       if ($prefixes !== NULL && !\is_array($prefixes)) {
         $prefixes = [$prefixes];
       }

@@ -61,7 +61,7 @@ namespace FluentDOM\Nodes {
      * @throws \InvalidArgumentException
      * @throws \LogicException
      */
-    public function getTargetNodes(mixed $selector, \DOMNode $context = NULL): array {
+    public function getTargetNodes(mixed $selector, ?\DOMNode $context = NULL): array {
       if ($nodes = $this->getNodeList($selector)) {
         return $nodes;
       }

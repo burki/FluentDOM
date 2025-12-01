@@ -59,7 +59,7 @@ namespace FluentDOM\DOM {
      * is disabled by default.
      */
     public function evaluate(
-      string $expression, \DOMNode $contextNode = NULL, $registerNodeNS = NULL
+      string $expression, ?\DOMNode $contextNode = NULL, $registerNodeNS = NULL
     ): string|float|bool|\DOMNodeList {
       $registerNodeNS = $registerNodeNS ?? $this->registerNodeNamespaces;
       return parent::evaluate($expression, $contextNode, (bool)$registerNodeNS);
@@ -69,7 +69,7 @@ namespace FluentDOM\DOM {
      * Fetch nodes or scalar values from the DOM using Xpath expression.
      */
     public function __invoke(
-      string $expression, \DOMNode $contextNode = NULL
+      string $expression, ?\DOMNode $contextNode = NULL
     ): string|float|bool|\DOMNodeList {
       return $this->evaluate($expression, $contextNode);
     }
@@ -83,7 +83,7 @@ namespace FluentDOM\DOM {
      * @deprecated
      */
     public function query(
-      string $expression, \DOMNode $contextNode = NULL, bool $registerNodeNS = NULL
+      string $expression, ?\DOMNode $contextNode = NULL, ?bool $registerNodeNS = NULL
     ): ?\DOMNodeList {
       $result = $this->evaluate($expression, $contextNode, $registerNodeNS);
       return $result instanceof \DOMNodeList ? $result : NULL;
@@ -97,7 +97,7 @@ namespace FluentDOM\DOM {
      * @param NULL|bool $registerNodeNS
      * @return \DOMNode|NULL
      */
-    public function firstOf(string $expression, \DOMNode $contextNode = NULL, bool $registerNodeNS = NULL): ?\DOMNode {
+    public function firstOf(string $expression, ?\DOMNode $contextNode = NULL, ?bool $registerNodeNS = NULL): ?\DOMNode {
       $nodes = $this->evaluate($expression, $contextNode, $registerNodeNS);
       if ($nodes instanceof \DOMNodeList && $nodes->length > 0) {
         return $nodes->item(0);

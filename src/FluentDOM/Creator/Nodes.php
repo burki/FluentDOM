@@ -27,7 +27,7 @@ namespace FluentDOM\Creator {
 
     private ?\Iterator $_iterator = NULL;
 
-    public function __construct(iterable $iterable, callable $map = NULL) {
+    public function __construct(iterable $iterable, ?callable $map = NULL) {
       $this->_iterable = $iterable;
       $this->_map = Constraints::filterCallable($map);
     }

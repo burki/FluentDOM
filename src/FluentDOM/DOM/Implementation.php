@@ -21,9 +21,9 @@ namespace FluentDOM\DOM {
   class Implementation extends \DOMImplementation {
 
     public function createDocument(
-      string $namespace = NULL,
-      string $qualifiedName = NULL,
-      DOMDocumentType $doctype = NULL
+      ?string $namespace = NULL,
+      ?string $qualifiedName = NULL,
+      ?DOMDocumentType $doctype = NULL
     ): Document {
       $document = new Document();
       if ($doctype) {

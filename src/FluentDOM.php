@@ -111,7 +111,7 @@ abstract class FluentDOM {
    *
    * @throws InvalidArgument
    */
-  public static function setLoader(Loadable $loader = NULL): void {
+  public static function setLoader(?Loadable $loader = NULL): void {
     if (!$loader) {
       self::$_loader = NULL;
       return;

@@ -29,7 +29,7 @@ namespace FluentDOM\Utility {
 
     private array $_stash = [];
 
-    public function __construct(iterable $namespaces = NULL) {
+    public function __construct(?iterable $namespaces = NULL) {
       if (NULL !== $namespaces) {
         $this->assign($namespaces);
       }

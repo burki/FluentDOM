@@ -25,7 +25,7 @@ namespace FluentDOM\DOM\Node\ParentNode {
    */
   trait Implementation {
 
-    abstract public function insertBefore(\DOMNode $newChild, \DOMNode $refChild = NULL);
+    abstract public function insertBefore(\DOMNode $newChild, ?\DOMNode $refChild = NULL);
 
     abstract public function appendChild(\DOMNode $newChild);
 

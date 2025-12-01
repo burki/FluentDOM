@@ -108,7 +108,7 @@ namespace FluentDOM {
       return $this->_document->createProcessingInstruction($target, $content);
     }
 
-    public function each(iterable $traversable, callable $map = NULL): Appendable {
+    public function each(iterable $traversable, ?callable $map = NULL): Appendable {
       return new Creator\Nodes($traversable, $map);
     }
   }

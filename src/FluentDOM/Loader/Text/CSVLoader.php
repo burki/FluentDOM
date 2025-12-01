@@ -91,7 +91,7 @@ namespace FluentDOM\Loader\Text {
      * @throws \DOMException|UnattachedNode
      */
     private function appendLines(
-      \DOMNode $parent, iterable $lines, bool $hasHeaderLine, array $columns = NULL
+      \DOMNode $parent, iterable $lines, bool $hasHeaderLine, ?array $columns = NULL
     ): void {
       $document = Implementation::getNodeDocument($parent);
       $headers = NULL;
@@ -126,7 +126,7 @@ namespace FluentDOM\Loader\Text {
       }
     }
 
-    private function getHeaders(array $record, bool $hasHeaderLine, array $columns = NULL): array {
+    private function getHeaders(array $record, bool $hasHeaderLine, ?array $columns = NULL): array {
       if (\is_array($columns)) {
         $headers = [];
         foreach ($record as $index => $field) {
