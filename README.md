@@ -41,7 +41,7 @@ some for an initial impression:
 $document = FluentDOM::load(
   $htmlFile,
   'text/html',
-  [FluentDOM\Loader\Options::ALLOW_FILE => TRUE]
+  [FluentDOM\Loader\LoaderOptions::ALLOW_FILE => TRUE]
 );
 foreach ($document('//a[@href]') as $a) {
   $links[] = [
@@ -130,7 +130,7 @@ FluentDOM 7.0 and later has not support for HHVM any more.
 
 ## Packagist
 
-FluentDOM is available on [Packagist.org](https://packagist.org/packages/fluentdom/fluentdom), 
+FluentDOM is available on [Packagist.org](https://packagist.org/packages/fluentdom/fluentdom),
 just add the dependency to your composer.json.
 
 ```javascript
@@ -188,8 +188,8 @@ Read more about it in the [Wiki](https://github.com/ThomasWeinert/FluentDOM/wiki
 ### Creating XML
 
 New features in FluentDOM make it easy to create XML, even XML with namespaces. Basically
-you can register XML namespaces on the document and methods without direct namespace support 
-(like `createElement()`) will resolve the namespace and call the namespace aware variant 
+you can register XML namespaces on the document and methods without direct namespace support
+(like `createElement()`) will resolve the namespace and call the namespace aware variant
 (like `createElementNS()`).
 
 Check the Wiki for an [example](https://github.com/ThomasWeinert/FluentDOM/wiki/Creating-XML-with-Namespaces-%28Atom%29).
@@ -201,7 +201,7 @@ Check the Wiki for an [example](https://github.com/ThomasWeinert/FluentDOM/wiki/
 The minimum required PHP version now is 7.0. HHVM is not supported any more.
 Scalar type hints and return types were added.
 
-Moved the extended DOM classes into the `FluentDOM\DOM` namespace. 
+Moved the extended DOM classes into the `FluentDOM\DOM` namespace.
 (`FluentDOM\Document` -> `FluentDOM\DOM\Document`). `FluentDOM\Nodes\Creator` was moved
 to `FluentDOM\Creator`. Several internal classes were moved into a `FluentDOM\Utiltity`
 namespace.
